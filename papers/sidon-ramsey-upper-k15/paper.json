@@ -1,0 +1,124 @@
+{
+  "id": "sidon-ramsey-upper-k15",
+  "problem": {
+    "family": "sidon-ramsey-upper",
+    "params": {
+      "k": 15
+    }
+  },
+  "primary_doi": "10.5281/zenodo.25168537",
+  "title": "Weighted Window Bounds for Sidon–Ramsey Numbers",
+  "authors": [
+    "Jonathan Agustin"
+  ],
+  "published_date": "2026-12-13",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "SR(15) ≤ 276, using published short-ruler counts. After placing the largest classes, a smaller class must fit inside a short interval. Try to exclude length 275.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey upper bound",
+    "direction": "minimize",
+    "paper_baseline": 297,
+    "best_verified": 276,
+    "next_target": 275,
+    "baseline_label": "Agustin, Proposition 4. An independently generated signed cyclic window reproduces the upper bound at 297.",
+    "target_description": "Exclude a partition of 275 points into 15 Sidon sets. Test whether the remaining 18-point classes can coexist after placing all larger classes.",
+    "opposite_bound": 224,
+    "opposite_bound_label": "Roldán-Pensado, Raggi and Garibay, Table 1 of arXiv:2611.41715v2, give SR(15) ≥ 224.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with k = 15, integer n and gaps listing 45 rulers by 18 positive gaps per row. For a second layer include short (one character per gap) and widths (one span per remaining domain). For a window use k, n and values instead.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The verifier checks all differences, counts by span and disjoint placements. Completeness depends on the published ruler counts and optimal lengths.",
+    "Packing the largest classes need not suffice for a partition. An unsuccessful exclusion gives no lower bound.",
+    "The exclusion does not determine SR(15) exactly or establish priority."
+  ],
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets",
+    "upper-bounds"
+  ],
+  "source_attribution": {
+    "origin": "Agustin, Proposition 4. An independently generated signed cyclic window reproduces the upper bound at 297.",
+    "license": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.25168537"
+  },
+  "sources": [
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25168537",
+      "label": "Agustin, §§5–6. Five finite bounds and a signed certificate for fifteen colours.",
+      "url": "https://doi.org/10.5281/zenodo.25168537"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v2",
+      "url": "https://arxiv.org/abs/2611.41715v2",
+      "label": "Roldán-Pensado, Raggi and Garibay, Table 1 and §4.2. Bounds 224 to 301 for SR(15) and the disjoint-class argument for 11 and 12 colours."
+    },
+    {
+      "kind": "other",
+      "label": "Michael Feiri, Near optimal Golomb rulers. Counts at 19 marks through span 276 and 18 marks through 257.",
+      "url": "https://www.feiri.de/ogr/nearopt.html"
+    },
+    {
+      "kind": "other",
+      "label": "Feiri's numerical lists at 19 marks, used to obtain one gap sequence per reflected pair.",
+      "url": "https://www.feiri.de/ogr/19p48.zip"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A003022. Shortest lengths at 19 and 20 marks are 246 and 283.",
+      "url": "https://oeis.org/A003022"
+    },
+    {
+      "kind": "other",
+      "url": "https://www.feiri.de/ogr/18p48.zip",
+      "label": "Feiri, numerical data for the 18-mark gap sequences. Used through span 257."
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25508474",
+      "url": "https://doi.org/10.5281/zenodo.25508474",
+      "label": "Shao, Abdollahzadeh Ahangar and Rao, The regularity threshold for disjoint Golomb rulers. Related deletion argument and disjoint families."
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with Python and C++20",
+      "metric_value": 277,
+      "artifact": "submissions/queelius_packing.json",
+      "summary": "Applied the disjoint-class argument of Roldán-Pensado, Raggi and Garibay to Feiri’s 19-mark ruler counts. Among 622 placements, no 7 are pairwise disjoint. Two enumerations agree."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with Python and C++20",
+      "metric_value": 276,
+      "artifact": "submissions/queelius_intervals.json",
+      "summary": "After placing all 19-point classes, 81 distinct remainders survive up to reflection. Temporarily deleting endpoints forces a 18-point class into a short interval. Two searches exclude every case using Feiri’s counts."
+    }
+  ]
+}
