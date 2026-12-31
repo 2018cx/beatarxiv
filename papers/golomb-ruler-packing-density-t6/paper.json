@@ -15,15 +15,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Increase the asymptotic fraction of distances covered by 6-mark Golomb rulers. A mixture on span 1152 gives 977564077 parts per billion. Submit patterns and integer weights.",
+  "summary": "Increase the asymptotic fraction of distances covered by 6-mark Golomb rulers above the verified 977566073 parts per billion.",
   "bound": {
     "metric_name": "Guaranteed limiting coverage for 6 marks (parts per billion)",
     "direction": "maximize",
     "paper_baseline": 960000000,
-    "best_verified": 977564077,
-    "next_target": 977564078,
+    "best_verified": 977566073,
+    "next_target": 977566074,
     "baseline_label": "120/125 from Garcia-Milà’s eight rows of scope 124, with weight one and one unit of padding. The density is derived here.",
-    "target_description": "Reach 977564078 parts per billion by improving the weighted grid patterns or increasing the span.",
+    "target_description": "Reach 977566074 parts per billion by improving the weighted grid patterns or increasing the span.",
     "opposite_bound": 977571719,
     "opposite_bound_label": "Integer prices on a grid of width 480. Two exhaustive enumerations agree. See the separate upper-bound calculation in the README.",
     "known_exact": false
@@ -101,6 +101,15 @@
       "metric_value": 977564077,
       "artifact": "submissions/queelius_grid.json",
       "summary": "Optimized gap loads on successively finer grids and sorted the offsets of the outside marks on full-span rows. The final 1681 weighted patterns on span 1152 give limiting coverage at least 6850084044025/7007299270464."
+    },
+    {
+      "contributor": "Xiao Cui",
+      "handle": "2018cx",
+      "date": "2026-12-31",
+      "model": "OpenAI GPT-6.2 Astra with Python and Clarabel SOCP",
+      "metric_value": 977566073,
+      "artifact": "submissions/2018cx_conic_977566073.json",
+      "summary": "Optimized Towell’s span-1152 mixture with 1200 new six-mark patterns using second-order cone constraints for the entire interval load function. Integer weights certify 18769268603075209/19200000000000000 with no optimality claim."
     }
   ]
 }
