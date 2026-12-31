@@ -120,11 +120,11 @@ jobs:
     steps:
       - name: Start OneBetter's publish workflow
         env:
-          # Fine-grained token: beatarxiv/onebetter only, Actions read and write.
-          GH_TOKEN: ${{ secrets.ONEBETTER_PUBLISH_TOKEN }}
+          # Fine-grained token with Actions read and write on beatarxiv/onebetter.
+          GH_TOKEN: ${{ secrets.ONEBETTER_PUBLISH_TOKEN || secrets.BEATARXIV }}
         run: |
           if [[ -z "$GH_TOKEN" ]]; then
-            echo "::notice::ONEBETTER_PUBLISH_TOKEN is not set. OneBetter will update on its own schedule."
+            echo "::notice::Neither ONEBETTER_PUBLISH_TOKEN nor BEATARXIV is set. OneBetter will update on its own schedule."
             exit 0
           fi
           gh workflow run pages.yml --repo beatarxiv/onebetter --ref main
