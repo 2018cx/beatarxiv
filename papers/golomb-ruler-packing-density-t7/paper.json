@@ -18,15 +18,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Increase the asymptotic fraction of distances covered by 7-mark Golomb rulers. A mixture on span 768 gives 936752372 parts per billion. Submit patterns and integer weights.",
+  "summary": "Raise the seven-mark verified limiting coverage above 936758657 parts per billion.",
   "bound": {
     "metric_name": "Guaranteed limiting coverage for 7 marks (parts per billion)",
     "direction": "maximize",
     "paper_baseline": 882352941,
-    "best_verified": 936752372,
-    "next_target": 936752373,
+    "best_verified": 936758657,
+    "next_target": 936758658,
     "baseline_label": "105/119 from five rows of scope 118 in Appendix A, with weight one and one unit of padding. The density is derived here.",
-    "target_description": "Reach 936752373 parts per billion by improving the weighted grid patterns or increasing the span.",
+    "target_description": "Reach 936758658 parts per billion by improving the weighted grid patterns or increasing the span.",
     "opposite_bound": 936794137,
     "opposite_bound_label": "Integer prices on a grid of width 216. Two exhaustive enumerations agree. See the separate upper-bound calculation in the README.",
     "known_exact": false
@@ -104,6 +104,15 @@
       "metric_value": 936752372,
       "artifact": "submissions/queelius_grid.json",
       "summary": "Optimized gap loads on successively finer grids and sorted the offsets of the outside marks on full-span rows. The final 1060 weighted patterns on span 768 give limiting coverage at least 1199043037045091/1280000000010496."
+    },
+    {
+      "contributor": "Xiao Cui",
+      "handle": "2018cx",
+      "date": "2026-12-31",
+      "model": "OpenAI GPT-6.2 Astra, Python and SciPy/HiGHS",
+      "metric_value": 936758657,
+      "artifact": "submissions/2018cx_grid_768.json",
+      "summary": "Reweighted Towell's span-768 mixture with 417 new seven-mark patterns and interval-peak cuts. The resulting 1477 distinct weighted rows certify limiting coverage at least 1097464166506494768576231/1171554869306823490623776; no optimality claim."
     }
   ]
 }
